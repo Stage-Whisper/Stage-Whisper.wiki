@@ -3,7 +3,9 @@
 If you get this error while running `poetry run stagewhisper`:
 
 ```
-This program needs access to your screen. Please run with a Framework build of python, and only when you are logged in on the main display of your Mac.
+This program needs access to your screen. Please run with a
+Framework build of python, and only when you are logged in
+on the main display of your Mac.
 ```
 
 That means you need a special build of python, a **Framework build** in order to use wxPython, the library that provides our GUI elements.
