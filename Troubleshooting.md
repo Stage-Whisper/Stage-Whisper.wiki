@@ -1,18 +1,17 @@
-## Please run with a Framework build of python
+## Electron Rebuild
 
-If you get this error while running `poetry run stagewhisper`:
+If you see an error like:
 
 ```
-This program needs access to your screen. Please run with a
-Framework build of python, and only when you are logged in
-on the main display of your Mac.
+[ELECTRON] Error occurred in handler for 'getAllEntries': Error: The module '/Stage-Whisper/electron/node_modules/better-sqlite3/build/Release/better_sqlite3.node'
+[ELECTRON] was compiled against a different Node.js version using
+[ELECTRON] NODE_MODULE_VERSION 108. This version of Node.js requires
+[ELECTRON] NODE_MODULE_VERSION 101. Please try re-compiling or re-installing
+[ELECTRON] the module (for instance, using `npm rebuild` or `npm install`).
 ```
 
-That means you need a special build of python, a **Framework build** in order to use wxPython, the library that provides our GUI elements.
-
-How you get a framework build will vary depending on your dev environment, but in practice we've seen this problem with people using `pyenv`. In those cases the solution is to uninstall the correct version of Python and reinstall it with the framework build flag, like so:
+Run:
 
 ```sh
-pyenv uninstall 3.9.13
-env PYTHON_CONFIGURE_OPTS="--enable-framework" pyenv install 3.9.13
+yarn electron-rebuild
 ```
